@@ -35,12 +35,13 @@ const HeroSection = () => {
               </span>
             </div>
             
-            <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6">
-              Lucro e conformidade para a sua <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-gold-600">farmácia</span>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-[1.1] font-heading">
+              Lucro e conformidade <br className="hidden md:block" />
+              para a sua <span className="text-gold-500">farmácia</span>
             </h1>
             
-            <p className="text-lg md:text-xl text-gray-300 mb-10 leading-relaxed max-w-2xl">
-              Especialistas em contabilidade para o varejo farmacêutico. Transformamos a complexidade tributária em resultados reais para o seu negócio crescer com segurança.
+            <p className="text-lg md:text-xl text-text-muted mb-10 max-w-2xl leading-relaxed">
+              Somos uma empresa especializada em soluções contábeis para farmácias e drogarias há mais de 25 anos.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4">
