@@ -40,7 +40,7 @@ const ServicesSection = () => {
                 <img 
                   src={srv.img} 
                   alt={srv.alt} 
-                  className="w-full h-auto object-cover saturate-[0.8] hue-rotate-[-15deg] group-hover:saturate-100 group-hover:hue-rotate-0 transition-all duration-500" 
+                  className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" 
                 />
               </div>
             </motion.div>
