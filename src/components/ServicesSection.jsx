@@ -34,9 +34,17 @@ const ServicesSection = () => {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: srv.delay }}
               whileHover={{ y: -10 }}
-              className="rounded-[2rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:shadow-[0_20px_50px_rgba(229,169,59,0.3)] transition-all duration-300 border border-white/10 cursor-pointer"
+              className="rounded-[2rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)] hover:shadow-[0_20px_50px_rgba(229,169,59,0.3)] transition-all duration-300 border border-white/10 cursor-pointer group"
             >
-              <img src={srv.img} alt={srv.alt} className="w-full h-auto object-cover" />
+              <div className="relative w-full h-full">
+                {/* Overlay escuro para garantir o tom azul marinho */}
+                <div className="absolute inset-0 bg-navy-900/40 z-10 pointer-events-none group-hover:bg-navy-900/20 transition-all duration-500"></div>
+                <img 
+                  src={srv.img} 
+                  alt={srv.alt} 
+                  className="w-full h-auto object-cover saturate-[0.65] brightness-[0.75] contrast-[1.15] hue-rotate-[-5deg] group-hover:saturate-[0.8] group-hover:brightness-[0.85] transition-all duration-500" 
+                />
+              </div>
             </motion.div>
           ))}
 
