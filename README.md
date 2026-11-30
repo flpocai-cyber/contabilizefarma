@@ -1,4 +1,10 @@
-# React + Vite
+# Contabilize Farma
+
+`npm run dev` inicia a prévia de edição. `npm run build` gera em `dist/` um HTML com conteúdo e metadados próprios para cada página.
+
+Para publicar, defina `SITE_URL` com o domínio oficial, incluindo `https://`. Na Vercel, o build usa `VERCEL_PROJECT_PRODUCTION_URL` quando `SITE_URL` estiver vazio. O domínio determina as URLs canônicas, os dados estruturados e o `sitemap.xml`. Após a publicação, o sitemap pode ser enviado pelo Google Search Console.
+
+`npm run preview` serve o resultado do build. Em outro provedor estático, configure URLs sem a extensão `.html` para servir os arquivos correspondentes. Use `404.html` com status HTTP 404 para endereços inexistentes.
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
