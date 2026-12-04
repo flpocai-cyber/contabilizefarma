@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
 import { Award, BookOpen, Calculator, ChartNoAxesCombined, Check, ChevronDown, ClipboardCheck, Cloud, Coins, FileText, Laptop, Megaphone, Menu, MessageCircle, Play, RefreshCw, Scale, ShieldCheck, Target, Trophy, Users, X } from 'lucide-react';
@@ -20,28 +20,14 @@ const mainLinks = [
   ['Conhecimento', '/conhecimento'],
   ['Depoimentos', '/depoimentos'],
   ['Contato', '/contato'],
-  ['Área do cliente', '/area-do-cliente'],
 ];
 
 const serviceIcons = [ChartNoAxesCombined, Calculator, Users, FileText, RefreshCw, Target];
 const differenceIcons = [Trophy, BookOpen, Coins, Users, Laptop, ShieldCheck];
 const knowledgeIcons = [Scale, FileText, Users, ChartNoAxesCombined, Play, Megaphone];
 const highlights = [[Users, 'Foco exclusivo no varejo farmacêutico', '/quem-somos'], [ClipboardCheck, 'Gestão tributária estratégica', '/planejamento'], [Award, 'Suporte completo para a sua farmácia', '/solucoes']];
-const mobileHeroQuery = '(max-width: 620px)';
-const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 const legacyPages = Object.fromEntries(mainLinks.map(([, path]) => [`#${path.slice(1)}`, path]));
-Object.assign(legacyPages, { '#abertura': '/abra-sua-farmacia', '#regime-title': '/quem-somos#regime-title', '#video-escritorio': '/quem-somos#video-escritorio' });
-
-function subscribeToHeroMedia(notify) {
-  const queries = [window.matchMedia(mobileHeroQuery), window.matchMedia(reducedMotionQuery)];
-  queries.forEach((query) => query.addEventListener('change', notify));
-  return () => queries.forEach((query) => query.removeEventListener('change', notify));
-}
-
-function heroVideoSource() {
-  if (window.matchMedia(reducedMotionQuery).matches) return null;
-  return window.matchMedia(mobileHeroQuery).matches ? '/hero-mobile.mp4' : '/video-hero.mp4';
-}
+Object.assign(legacyPages, { '#area-do-cliente': '/area-do-cliente', '#abertura': '/abra-sua-farmacia', '#regime-title': '/quem-somos#regime-title', '#video-escritorio': '/quem-somos#video-escritorio' });
 
 function FeatureCards({ entries, icons }) {
   const reduceMotion = useReducedMotion();
@@ -87,7 +73,8 @@ function Header() {
           {menuOpen ? <X /> : <Menu />}
         </button>
         <nav id="site-nav" className={`site-nav${menuOpen ? ' is-open' : ''}`} aria-label="Menu principal">
-          {mainLinks.map(([label, path]) => <NavLink key={path} to={path} className={path === '/area-do-cliente' ? 'site-button primary' : 'nav-link'} onClick={() => setMenuOpen(false)}>{label}</NavLink>)}
+          {mainLinks.map(([label, path]) => <NavLink key={path} to={path} className="nav-link" onClick={() => setMenuOpen(false)}>{label}</NavLink>)}
+          <a className="site-button primary" href={eContador} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Área do cliente</a>
         </nav>
       </div>
     </header>
@@ -95,16 +82,13 @@ function Header() {
 }
 
 function Home() {
-  const video = useSyncExternalStore(subscribeToHeroMedia, heroVideoSource, () => null);
-
   return (
     <>
       <section id="home" className="site-hero" aria-labelledby="home-title">
-        {video && <video key={video} className="hero-background-video" src={video} autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} />}
+        <img className="hero-background-photo" src="/hero_bg.png" alt="" width="826" height="570" fetchPriority="high" />
         <div className="site-width hero-content">
           <div className="hero-copy">
             <h1 id="home-title">Somos uma empresa exclusiva e especialista em soluções contábeis para farmácias e drogarias há mais de <em>25 anos.</em></h1>
-            <p className="hero-lead">Mais do que contabilidade, somos inteligência estratégica para transformar a gestão e os resultados da sua farmácia.</p>
             <p className="hero-promise">Enquanto você cuida da saúde das pessoas, nós cuidamos da saúde da sua farmácia.</p>
             <div className="site-actions">
               <a href={whatsapp} target="_blank" rel="noreferrer" className="site-button primary"><MessageCircle size={19} aria-hidden="true" /> Fale pelo WhatsApp</a>

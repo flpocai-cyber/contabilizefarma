@@ -12,7 +12,7 @@ export const pages = {
   '/conhecimento': ['Central de conhecimento para farmácias', 'Explore os temas da Central de Conhecimento da Contabilize Farma, incluindo legislação, reforma tributária, gestão e lucratividade.', '/page-photos/conhecimento.jpg'],
   '/depoimentos': ['Depoimentos de clientes', 'Leia depoimentos sobre o atendimento da Contabilize Farma e consulte as avaliações da empresa no Google Maps.', '/page-photos/depoimentos.jpg'],
   '/area-do-cliente': ['Área do cliente eContador', 'Acesse o eContador pela Área do Cliente da Contabilize Farma para consultar os documentos e as informações da sua empresa.', '/page-photos/area-do-cliente.jpg'],
-  '/contato': ['Contato da Contabilize Farma em Ribeirão Preto', 'Fale com a Contabilize Farma pelo WhatsApp (16) 3441-5949 para saber mais sobre contabilidade, planejamento tributário ou abertura de farmácias.', '/page-photos/contato.jpg'],
+  '/contato': ['Contato da Contabilize Farma em Ribeirão Preto', 'Fale com a Contabilize Farma pelo WhatsApp (16) 99452-6556 para saber mais sobre contabilidade, planejamento tributário ou abertura de farmácias.', '/page-photos/contato.jpg'],
 };
 
 export function normalizePath(path) {

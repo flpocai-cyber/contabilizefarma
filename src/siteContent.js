@@ -1,4 +1,5 @@
-export const whatsapp = 'https://wa.me/551634415949';
+export const whatsapp = 'https://wa.me/5516994526556';
+export const whatsappNumber = '(16) 99452-6556';
 export const eContador = 'https://econtador.alterdata.com.br/pscassessoriaecontabilidade';
 export const googleReviews = 'https://www.google.com/maps/place/ContabilizeFarma+-+Especialistas+em+Farm%C3%A1cias+e+Drogarias/@-21.1973112,-47.8017404,17z/data=!4m8!3m7!1s0x94b9bed6bedfea4b:0xe422c1fcb07b6977!8m2!3d-21.1973112!4d-47.8017404!9m1!1b1!16s%2Fg%2F11c50q887q';
 
@@ -12,7 +13,7 @@ export const services = [
 ];
 
 export const differentiators = [
-  ['Especialização exclusiva', 'Equipe e estrutura dedicadas ao segmento farmacêutico.'],
+  ['Especialização e exclusividade no varejo farmacêutico', 'Equipe e estrutura dedicadas ao segmento farmacêutico.'],
   ['Atualização permanente', 'Acompanhamento das mudanças legislativas e dos efeitos na operação das farmácias.'],
   ['Planejamento tributário anual', 'Avaliação periódica de alternativas tributárias para cada operação.'],
   ['Atendimento humanizado', 'Proximidade e disponibilidade para entender as necessidades de cada cliente.'],
@@ -39,10 +40,10 @@ export const knowledge = [
 ];
 
 export const interests = [
-  'Trocar de contabilidade',
+  'Conhecer os serviços da CONTABILIZEFARMA',
   'Reduzir minha carga tributária',
   'Melhorar a lucratividade da minha farmácia',
   'Abrir uma farmácia',
-  'Conhecer os serviços da CONTABILIZEFARMA',
+  'Trocar de contabilidade',
   'Outros assuntos',
 ];

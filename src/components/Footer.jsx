@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { Phone } from 'lucide-react';
-import { whatsapp } from '../siteContent';
+import { whatsapp, whatsappNumber } from '../siteContent';
 
 const socialLinks = [
   ['Instagram', 'https://www.instagram.com/contabilizefarma/', <><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.5 6.5h.01" /></>],
@@ -18,7 +18,7 @@ export default function Footer() {
           <address className="footer-contact">
             <span>Rua Maestro Vila Lobos, 428, Ribeirão Preto/SP</span>
             <div>
-              <a className="footer-whatsapp" href={whatsapp} target="_blank" rel="noreferrer"><Phone size={16} aria-hidden="true" /> WhatsApp (16) 3441-5949</a>
+              <a className="footer-whatsapp" href={whatsapp} target="_blank" rel="noreferrer"><Phone size={16} aria-hidden="true" /> WhatsApp {whatsappNumber}</a>
               <a href="mailto:contato@contabilizefarma.com.br">contato@contabilizefarma.com.br</a>
             </div>
           </address>

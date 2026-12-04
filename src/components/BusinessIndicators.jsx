@@ -8,14 +8,30 @@ const metrics = [
 ];
 
 const regimes = [
-  { label: 'Simples Nacional', share: 65, color: '#62862f', text: '#fff' },
-  { label: 'Lucro Real', share: 25, color: '#ffcc43', text: '#172734' },
-  { label: 'Lucro Presumido', share: 10, color: '#bc422e', text: '#fff' },
+  { label: 'Simples Nacional', share: 65, color: '#62862f', light: '#759942', side: '#354e1d', text: '#fff' },
+  { label: 'Lucro Real', share: 25, color: '#ffcc43', light: '#ffdc73', side: '#ad7518', text: '#172734' },
+  { label: 'Lucro Presumido', share: 10, color: '#bc422e', light: '#d0533e', side: '#792b23', text: '#fff' },
 ];
+
+const radius = 91;
+const tilt = 0.64;
+const centerY = 82;
+const depth = 20;
 
 function point(percent, radius) {
   const angle = (percent / 100) * 2 * Math.PI - Math.PI / 2;
-  return [100 + radius * Math.cos(angle), 100 + radius * Math.sin(angle)];
+  return [100 + radius * Math.cos(angle), centerY + radius * Math.sin(angle) * tilt];
+}
+
+function frontWall(start, end) {
+  const left = Math.max(start, 25);
+  const right = Math.min(end, 75);
+  if (left >= right) return null;
+
+  const [x1, y1] = point(left, radius);
+  const [x2, y2] = point(right, radius);
+  const ellipse = `${radius} ${radius * tilt} 0 0`;
+  return `M ${x1} ${y1} A ${ellipse} 1 ${x2} ${y2} v ${depth} A ${ellipse} 0 ${x1} ${y1 + depth} Z`;
 }
 
 let cumulative = 0;
@@ -23,8 +39,8 @@ const slices = regimes.map((regime) => {
   const start = cumulative;
   cumulative += regime.share;
   const [cx, cy] = point(start + regime.share / 2, 61);
-  const arc = `M 100 100 L ${point(start, 91).join(' ')} A 91 91 0 ${regime.share > 50 ? 1 : 0} 1 ${point(cumulative, 91).join(' ')} Z`;
-  return { ...regime, arc, cx, cy };
+  const arc = `M 100 ${centerY} L ${point(start, radius).join(' ')} A ${radius} ${radius * tilt} 0 ${regime.share > 50 ? 1 : 0} 1 ${point(cumulative, radius).join(' ')} Z`;
+  return { ...regime, arc, wall: frontWall(start, cumulative), cx, cy };
 });
 
 export function AnimatedValue({ value, label, children }) {
@@ -72,7 +88,7 @@ export function TaxRegimeChart() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.25 });
   const reduceMotion = useReducedMotion();
-  const mask = useId();
+  const chartId = useId();
   const active = regimes[selected];
 
   return (
@@ -80,19 +96,31 @@ export function TaxRegimeChart() {
       <figcaption id="regime-title">Distribuição por regime tributário</figcaption>
       <p id="regime-note" className="chart-note">Dados ilustrativos da referência visual.</p>
       <div className="chart-layout">
-        <svg className="chart-pie" viewBox="0 0 200 200" aria-hidden="true">
-          <mask id={mask} maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
-            <motion.circle cx="100" cy="100" r="51" fill="none" stroke="white" strokeWidth="104" transform="rotate(-90 100 100)"
-              initial={false} animate={{ pathLength: inView || reduceMotion ? 1 : 0 }} transition={{ duration: reduceMotion ? 0 : 1.05, ease: 'easeOut' }} />
-          </mask>
-          <g mask={reduceMotion ? undefined : `url(#${mask})`}>
-            {slices.map(({ label, share, color, text, arc, cx, cy }, index) => (
+        <svg className="chart-pie" viewBox="0 10 200 168" aria-hidden="true">
+          <defs>
+            {slices.map(({ label, color, light }, index) => (
+              <linearGradient id={`${chartId}-face-${index}`} key={label} x2="0" y2="1">
+                <stop stopColor={light} /><stop offset="1" stopColor={color} />
+              </linearGradient>
+            ))}
+            <radialGradient id={`${chartId}-shadow`}>
+              <stop stopColor="#102747" stopOpacity=".28" /><stop offset="1" stopColor="#102747" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <motion.g className="pie-body" initial={false}
+            animate={inView && !reduceMotion ? { opacity: [.45, 1], scale: [.88, 1] } : { opacity: 1, scale: 1 }}
+            transition={{ duration: .65, ease: 'easeOut' }}>
+            <ellipse cx="104" cy="155" rx="92" ry="19" fill={`url(#${chartId}-shadow)`} />
+            {slices.map(({ label, wall, side }, index) => wall && (
+              <path key={label} className="pie-wall" d={wall} fill={side} onClick={() => setSelected(index)} />
+            ))}
+            {slices.map(({ label, share, text, arc, cx, cy }, index) => (
               <g key={label} className={`pie-segment${selected === index ? ' selected' : ''}`} onClick={() => setSelected(index)}>
-                <path d={arc} fill={color} />
-                <text x={cx} y={cy} fill={text} textAnchor="middle" dominantBaseline="central">{share}%</text>
+                <path d={arc} fill={`url(#${chartId}-face-${index})`} />
+                <text x={cx} y={cy} fill={text} className={text === '#fff' ? 'pie-label-light' : undefined} textAnchor="middle" dominantBaseline="central">{share}%</text>
               </g>
             ))}
-          </g>
+          </motion.g>
         </svg>
         <ul className="chart-legend" aria-label="Segmentos do gráfico">
           {regimes.map(({ label, share, color }, index) => (
