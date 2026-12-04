@@ -41,7 +41,7 @@ html { scroll-padding-top: calc(var(--header-height) + 1rem); }
 .site-button.secondary:hover { border-color: var(--gold); color: var(--gold); }
 .site-kicker { margin: 0 0 1rem; color: var(--gold); font-weight: 700; }
 .site-hero { position: relative; isolation: isolate; background: var(--ink); color: white; overflow: clip; }
-.hero-background-photo { position: absolute; inset: 0 0 0 auto; z-index: -2; width: 74%; height: 100%; object-fit: cover; object-position: center 53%; mask-image: linear-gradient(90deg, transparent, black 17%); pointer-events: none; }
+.hero-background { position: absolute; inset: 0 0 0 auto; z-index: -2; width: 74%; height: 100%; object-fit: cover; object-position: center 53%; mask-image: linear-gradient(90deg, transparent, black 17%); pointer-events: none; }
 .site-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--ink) 8%, #000b14f5 29%, #000b14a0 50%, transparent 76%), linear-gradient(180deg, #000b14e6 3%, transparent 29%, transparent 76%, #000b14c7); }
 .hero-content { position: relative; display: flex; align-items: center; padding-block: calc(var(--header-height) + clamp(2.6rem, 5vw, 5rem)) 4rem; min-height: clamp(37rem, 54vw, 46rem); }
 .hero-copy { position: relative; z-index: 2; width: 54%; max-width: 38rem; }
@@ -80,7 +80,7 @@ html { scroll-padding-top: calc(var(--header-height) + 1rem); }
 .office-video { width: min(100%, 24rem); justify-self: center; text-align: center; }
 .office-video h2, .contact-form h3 { font-size: 1.45rem; font-weight: 650; }
 .office-preview { position: relative; display: block; width: min(100%, 18rem); margin: .75rem auto 0; overflow: hidden; border-radius: .55rem; background: var(--ink); }
-.office-preview video { display: block; width: 100%; aspect-ratio: 480 / 854; object-fit: contain; pointer-events: none; }
+.office-preview img { display: block; width: 100%; height: auto; pointer-events: none; }
 .office-play { position: absolute; inset: 50% auto auto 50%; display: grid; width: 3.75rem; height: 3.75rem; place-items: center; transform: translate(-50%, -50%); border: 1px solid #ffffff70; border-radius: 50%; background: #000b14c9; color: white; backdrop-filter: blur(5px); transition: background .2s ease, color .2s ease; }
 .office-play svg { margin-left: .15rem; }
 .office-preview:is(:hover, :focus-visible) .office-play { background: var(--gold); color: var(--ink); }
@@ -208,7 +208,7 @@ html:has(:is(.history-dialog, .office-video-dialog)[open]) { overflow: hidden; }
 .office-video-panel h2 { font-size: 1rem; }
 .office-close { display: grid; flex: none; width: 2.5rem; height: 2.5rem; place-items: center; border: 1px solid #ffffff35; border-radius: 50%; }
 .office-close:hover { background: #ffffff20; color: var(--gold); }
-.office-video-panel video { display: block; width: min( calc(78dvh * 480 / 854), calc(100vw - 1.5rem), 30rem); aspect-ratio: 480 / 854; object-fit: contain; background: #000; }
+.office-video-panel video { display: block; width: min(calc(78dvh * 9 / 16), calc(100vw - 1.5rem), 30rem); aspect-ratio: 9 / 16; object-fit: contain; background: #000; }
 .history-dialog { border: 1px solid #ffffff24; border-radius: 1.25rem; inset: 0; margin: auto; width: min(66rem, 100% - 2rem); max-width: none; max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; background: var(--ink); color: white; box-shadow: 0 1.75rem 4rem #0008; }
 .history-dialog[open], .office-video-dialog[open] { animation: history-appear .3s ease-out both; }
 .history-dialog::backdrop, .office-video-dialog::backdrop { background: #000b14c9; backdrop-filter: blur(7px); }
@@ -275,7 +275,7 @@ html:has(:is(.history-dialog, .office-video-dialog)[open]) { overflow: hidden; }
 }
 
 @media (max-width: 620px) {
-  .hero-background-photo { inset: 0; width: 100%; object-position: 78% center; mask-image: none; }
+  .hero-background { inset: 0; width: 100%; object-position: 45% center; mask-image: none; }
   .site-hero::after { background: linear-gradient(90deg, #000b14eb, #000b14b3 46%, #000b1430 65%, transparent 90%), linear-gradient(180deg, #000b14c9, transparent 23%, transparent 78%, #000b1466); }
   .hero-content { padding-block: calc(var(--header-height) + 1.45rem) clamp(3rem, 11vw, 5rem); min-height: min(43rem, 90svh); }
   .hero-copy { width: 50%; margin-right: auto; text-align: left; }

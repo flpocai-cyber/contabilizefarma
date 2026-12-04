@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
 import { Award, BookOpen, Calculator, ChartNoAxesCombined, Check, ChevronDown, ClipboardCheck, Cloud, Coins, FileText, Laptop, Megaphone, Menu, MessageCircle, Play, RefreshCw, Scale, ShieldCheck, Target, Trophy, Users, X } from 'lucide-react';
@@ -26,8 +26,20 @@ const serviceIcons = [ChartNoAxesCombined, Calculator, Users, FileText, RefreshC
 const differenceIcons = [Trophy, BookOpen, Coins, Users, Laptop, ShieldCheck];
 const knowledgeIcons = [Scale, FileText, Users, ChartNoAxesCombined, Play, Megaphone];
 const highlights = [[Users, 'Foco exclusivo no varejo farmacêutico', '/quem-somos'], [ClipboardCheck, 'Gestão tributária estratégica', '/planejamento'], [Award, 'Suporte completo para a sua farmácia', '/solucoes']];
+const heroPoster = '/contabilize-hero-poster.jpg';
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 const legacyPages = Object.fromEntries(mainLinks.map(([, path]) => [`#${path.slice(1)}`, path]));
 Object.assign(legacyPages, { '#area-do-cliente': '/area-do-cliente', '#abertura': '/abra-sua-farmacia', '#regime-title': '/quem-somos#regime-title', '#video-escritorio': '/quem-somos#video-escritorio' });
+
+function subscribeToMotionPreference(notify) {
+  const query = window.matchMedia(reducedMotionQuery);
+  query.addEventListener('change', notify);
+  return () => query.removeEventListener('change', notify);
+}
+
+function canPlayHeroVideo() {
+  return !window.matchMedia(reducedMotionQuery).matches;
+}
 
 function FeatureCards({ entries, icons }) {
   const reduceMotion = useReducedMotion();
@@ -82,10 +94,14 @@ function Header() {
 }
 
 function Home() {
+  const playVideo = useSyncExternalStore(subscribeToMotionPreference, canPlayHeroVideo, () => false);
+
   return (
     <>
       <section id="home" className="site-hero" aria-labelledby="home-title">
-        <img className="hero-background-photo" src="/hero_bg.png" alt="" width="826" height="570" fetchPriority="high" />
+        {playVideo
+          ? <video className="hero-background" src="/contabilize-hero.mp4" poster={heroPoster} autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} />
+          : <img className="hero-background" src={heroPoster} alt="" width="960" height="540" fetchPriority="high" />}
         <div className="site-width hero-content">
           <div className="hero-copy">
             <h1 id="home-title">Somos uma empresa exclusiva e especialista em soluções contábeis para farmácias e drogarias há mais de <em>25 anos.</em></h1>
@@ -107,7 +123,7 @@ function Home() {
 function OfficeVideo() {
   const dialog = useRef(null);
   const player = useRef(null);
-  const source = '/contabilize-institucional.mp4';
+  const source = '/contabilize-institucional-reels-1.mp4';
 
   function openVideo() {
     if (dialog.current.open) return;
@@ -120,7 +136,7 @@ function OfficeVideo() {
     <div id="video-escritorio" className="office-video">
       <h2>Conheça a Contabilize Farma</h2>
       <button className="office-preview" type="button" aria-label="Reproduzir vídeo institucional em tela ampliada" aria-haspopup="dialog" onClick={openVideo}>
-        <video playsInline muted preload="metadata" src={source} aria-hidden="true" tabIndex={-1} />
+        <img src="/contabilize-institucional-reels-1-poster.jpg" width="360" height="640" alt="" loading="lazy" />
         <span className="office-play" aria-hidden="true"><Play size={26} fill="currentColor" /></span>
       </button>
       <dialog ref={dialog} className="office-video-dialog" aria-labelledby="office-dialog-title" onClose={() => player.current?.pause()}
