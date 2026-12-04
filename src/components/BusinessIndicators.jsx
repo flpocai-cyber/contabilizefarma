@@ -86,17 +86,17 @@ export function BusinessMetrics() {
 export function TaxRegimeChart() {
   const [selected, setSelected] = useState(null);
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.25 });
+  const inView = useInView(ref, { once: true, amount: 0.35 });
   const reduceMotion = useReducedMotion();
   const chartId = useId();
   const active = regimes[selected];
 
   return (
-    <figure ref={ref} className="tax-chart" aria-labelledby="regime-title" aria-describedby="regime-note">
+    <figure className="tax-chart" aria-labelledby="regime-title" aria-describedby="regime-note">
       <figcaption id="regime-title">Distribuição por regime tributário</figcaption>
       <p id="regime-note" className="chart-note">Dados ilustrativos da referência visual.</p>
       <div className="chart-layout">
-        <svg className="chart-pie" viewBox="0 10 200 168" aria-hidden="true">
+        <svg ref={ref} className="chart-pie" viewBox="0 10 200 168" aria-hidden="true">
           <defs>
             {slices.map(({ label, color, light }, index) => (
               <linearGradient id={`${chartId}-face-${index}`} key={label} x2="0" y2="1">
@@ -106,11 +106,18 @@ export function TaxRegimeChart() {
             <radialGradient id={`${chartId}-shadow`}>
               <stop stopColor="#102747" stopOpacity=".28" /><stop offset="1" stopColor="#102747" stopOpacity="0" />
             </radialGradient>
+            <mask id={`${chartId}-reveal`} maskUnits="userSpaceOnUse" x="0" y="10" width="200" height="168">
+              <motion.circle cx="100" cy={centerY} r="50" fill="none" stroke="white" strokeWidth="102"
+                transform={`rotate(-90 100 ${centerY})`} initial={false}
+                animate={{ pathLength: inView || reduceMotion ? 1 : 0 }}
+                transition={{ duration: reduceMotion ? 0 : 1.45, ease: 'easeInOut' }} />
+            </mask>
           </defs>
-          <motion.g className="pie-body" initial={false}
-            animate={inView && !reduceMotion ? { opacity: [.45, 1], scale: [.88, 1] } : { opacity: 1, scale: 1 }}
-            transition={{ duration: .65, ease: 'easeOut' }}>
-            <ellipse cx="104" cy="155" rx="92" ry="19" fill={`url(#${chartId}-shadow)`} />
+          <motion.ellipse className="pie-shadow" cx="104" cy="155" rx="92" ry="19"
+            pointerEvents="none" fill={`url(#${chartId}-shadow)`} initial={false}
+            animate={{ opacity: inView || reduceMotion ? 1 : 0 }}
+            transition={reduceMotion ? { duration: 0 } : { delay: .4, duration: .65 }} />
+          <g className="pie-body" mask={reduceMotion ? undefined : `url(#${chartId}-reveal)`}>
             {slices.map(({ label, wall, side }, index) => wall && (
               <path key={label} className="pie-wall" d={wall} fill={side} onClick={() => setSelected(index)} />
             ))}
@@ -120,7 +127,7 @@ export function TaxRegimeChart() {
                 <text x={cx} y={cy} fill={text} className={text === '#fff' ? 'pie-label-light' : undefined} textAnchor="middle" dominantBaseline="central">{share}%</text>
               </g>
             ))}
-          </motion.g>
+          </g>
         </svg>
         <ul className="chart-legend" aria-label="Segmentos do gráfico">
           {regimes.map(({ label, share, color }, index) => (

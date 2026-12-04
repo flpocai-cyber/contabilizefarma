@@ -184,7 +184,6 @@ article.feature-card .feature-icon { margin: 0 auto .75rem; }
 .tax-chart .chart-note { margin-top: .25rem; color: #48576a; font-size: .875rem; }
 .chart-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: .9rem; align-items: center; margin-block: 1rem; }
 .chart-pie { width: 100%; max-width: 14rem; margin-inline: auto; overflow: visible; }
-.pie-body { transform-box: fill-box; transform-origin: center; }
 .pie-segment, .pie-wall { cursor: pointer; }
 .pie-segment path { stroke: #ffffffb3; stroke-width: 1.25; transition: filter .2s ease, stroke .2s ease; }
 .pie-segment text { font: 750 16px Outfit, sans-serif; pointer-events: none; }
@@ -312,6 +311,8 @@ html:has(:is(.history-dialog, .office-video-dialog)[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pie-body { mask: none; }
+  .pie-shadow { opacity: 1 !important; }
   .icon-motion .feature-icon, .chart-bar span, .history-dialog[open], .office-video-dialog[open] { animation: none !important; }
   .pie-segment path, .knowledge-chevron, .site-header, .site-button, .brand img, .nav-link, .nav-link::after, .feature-card, .metric-card, .review-card { transition: none; }
   :is(.feature-card, .metric-card, .review-card, .site-button):is(:hover, :focus-within) { transform: none; }
