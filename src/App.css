@@ -137,7 +137,7 @@ html { scroll-padding-top: calc(var(--header-height) + 1rem); }
 .contact-form label span { color: #4c5b67; font-size: .8rem; }
 .form-fields input { width: 100%; min-width: 0; min-height: 2.8rem; padding: .55rem .6rem; border: 1px solid #72818c; border-radius: .2rem; background: white; color: var(--ink); font-size: 1rem; font-weight: 450; }
 .interest-options legend { font-weight: 700; font-size: .95rem; margin-bottom: .55rem; }
-.interest-options > div { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .85rem; }
+.interest-options > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: .3rem .85rem; }
 .interest-options label { display: flex; align-items: flex-start; gap: .5rem; padding-block: .3rem; cursor: pointer; }
 .interest-options input { flex: none; width: 1rem; height: 1rem; margin-top: .15rem; accent-color: var(--gold-ink); }
 .contact-form .site-button { justify-self: start; }
@@ -308,6 +308,7 @@ html:has(:is(.history-dialog, .office-video-dialog)[open]) { overflow: hidden; }
 @media (max-width: 410px) {
   .site-actions { flex-direction: column; align-items: stretch; }
   .form-fields, .interest-options > div { grid-template-columns: 1fr; }
+  .interest-options > div { grid-template-rows: none; grid-auto-flow: row; }
 }
 
 @media (prefers-reduced-motion: reduce) {
