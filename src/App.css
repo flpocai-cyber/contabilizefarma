@@ -67,7 +67,7 @@ html { scroll-padding-top: calc(var(--header-height) + 1rem); }
 .about-grid { align-items: center; gap: clamp(2.5rem, 5vw, 4.6rem); }
 .about-portrait { position: relative; width: 100%; aspect-ratio: .86; isolation: isolate; }
 .about-portrait::before { content: ''; position: absolute; inset: 0 5% 5% 0; border-radius: 1.45rem; background: var(--ink); box-shadow: 0 1.25rem 2.5rem #000b142c; }
-.about-portrait img { position: absolute; inset: 0 0 0 auto; width: 96%; height: 100%; object-fit: cover; object-position: center 48%; border-radius: 1.45rem; mask-image: linear-gradient(black 88%, transparent); }
+.about-portrait img { position: absolute; inset: 0 0 0 auto; width: 96%; height: 100%; object-fit: cover; object-position: center top; border-radius: 1.45rem; mask-image: linear-gradient(black 88%, transparent); }
 .about-experience { position: absolute; right: 0; bottom: 7%; display: grid; gap: .3rem; width: clamp(7.5rem, 14vw, 10rem); padding: clamp(1rem, 2.1vw, 1.9rem); border: 1px solid #ffffff1f; border-radius: 1rem; color: var(--ice); background: var(--ink); box-shadow: 0 .8rem 1.8rem #000b1430; }
 .about-experience strong { font: 800 clamp(2.2rem, 4.3vw, 3.4rem)/1 Outfit, sans-serif; color: var(--gold); }
 .about-experience > span { font-size: .8rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }

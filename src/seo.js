@@ -3,7 +3,7 @@ import { googleReviews } from './siteContent.js';
 const brand = 'Contabilize Farma';
 export const pages = {
   '/': ['Contabilidade para farmácias e drogarias', 'Contabilidade especializada em farmácias e drogarias. Conheça a Contabilize Farma e suas soluções fiscais, tributárias e empresariais para o varejo farmacêutico.', '/hero_bg.png'],
-  '/quem-somos': ['Quem somos', 'Conheça a equipe e a história da Contabilize Farma, empresa de contabilidade especializada em farmácias e drogarias com sede em Ribeirão Preto.', '/foto1.png'],
+  '/quem-somos': ['Quem somos', 'Conheça a equipe e a história da Contabilize Farma, empresa de contabilidade especializada em farmácias e drogarias com sede em Ribeirão Preto.', '/foto3.png'],
   '/solucoes': ['Soluções contábeis para farmácias', 'Conheça as soluções para farmácias da Contabilize Farma, da gestão fiscal e do departamento pessoal à recuperação de tributos e à consultoria empresarial.', '/page-photos/solucoes.jpg'],
   '/diferenciais': ['Diferenciais da contabilidade especializada', 'Veja como especialização no varejo farmacêutico, planejamento tributário anual e atendimento humanizado orientam o trabalho da Contabilize Farma.', '/page-photos/diferenciais.jpg'],
   '/planejamento': ['Planejamento tributário para farmácias', 'Saiba como a Contabilize Farma analisa regimes tributários, compara cenários e identifica riscos e oportunidades fiscais para farmácias.', '/page-photos/planejamento.jpg'],

@@ -162,7 +162,7 @@ function About() {
       <div className="site-width">
         <div className="site-split about-grid">
           <motion.figure className="about-portrait" initial={reduceMotion ? false : { opacity: .55, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .52, ease: 'easeOut' }}>
-            <img src="/foto1.png" alt="Paulo Sérgio e Andréia da Contabilize Farma" fetchPriority="high" />
+            <img src="/foto3.png" alt="Paulo Sérgio e Andréia da Contabilize Farma" fetchPriority="high" />
             <figcaption className="about-experience">
               <strong><AnimatedValue value={25} label="Mais de 25">{(count) => `+${count}`}</AnimatedValue></strong>
               <span>Anos de experiência</span>
