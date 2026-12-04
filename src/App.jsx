@@ -26,7 +26,7 @@ const serviceIcons = [ChartNoAxesCombined, Calculator, Users, FileText, RefreshC
 const differenceIcons = [Trophy, BookOpen, Coins, Users, Laptop, ShieldCheck];
 const knowledgeIcons = [Scale, FileText, Users, ChartNoAxesCombined, Play, Megaphone];
 const highlights = [[Users, 'Foco exclusivo no varejo farmacêutico', '/quem-somos'], [ClipboardCheck, 'Gestão tributária estratégica', '/planejamento'], [Award, 'Suporte completo para a sua farmácia', '/solucoes']];
-const heroPoster = '/contabilize-hero-poster.jpg';
+const heroPoster = '/contabilize-hero-novo-poster.jpg';
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 const legacyPages = Object.fromEntries(mainLinks.map(([, path]) => [`#${path.slice(1)}`, path]));
 Object.assign(legacyPages, { '#area-do-cliente': '/area-do-cliente', '#abertura': '/abra-sua-farmacia', '#regime-title': '/quem-somos#regime-title', '#video-escritorio': '/quem-somos#video-escritorio' });
@@ -100,7 +100,7 @@ function Home() {
     <>
       <section id="home" className="site-hero" aria-labelledby="home-title">
         {playVideo
-          ? <video className="hero-background" src="/contabilize-hero.mp4" poster={heroPoster} autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} />
+          ? <video className="hero-background" src="/contabilize-hero-novo.mp4" poster={heroPoster} autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} />
           : <img className="hero-background" src={heroPoster} alt="" width="960" height="540" fetchPriority="high" />}
         <div className="site-width hero-content">
           <div className="hero-copy">
