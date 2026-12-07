@@ -169,7 +169,7 @@ function About() {
           <div className="about-copy">
             <h1 id="about-title">Não atendemos apenas farmácias. <strong>Somos especialistas nelas.</strong></h1>
             <p>A CONTABILIZEFARMA nasceu com o propósito de oferecer ao segmento farmacêutico uma contabilidade diferenciada, capaz de atuar nas particularidades que envolvem o setor e contribuir efetivamente para o sucesso do negócio.</p>
-            <p>Acreditamos que a contabilidade deve ir além do cumprimento das obrigações legais. Ela deve gerar conhecimento, identificar oportunidades, antecipar riscos e auxiliar nas decisões empresariais.</p>
+            <p>Paulo Rezende e Andreia Brugneroto sempre acreditaram que a contabilidade deve ir além do cumprimento das obrigações legais. A contabilidade deve gerar conhecimento, identificar oportunidades, antecipar riscos e auxiliar nas decisões empresariais.</p>
             <p>Nossa especialização permite acompanhar de perto as constantes mudanças na legislação, desenvolver estratégias tributárias e oferecer soluções alinhadas à realidade de cada cliente.</p>
             <p>Administramos mais de R$ 275 milhões/ano em faturamento dos nossos clientes gerando uma economia tributária média de R$7 milhões/ano entre os regimes tributários, sugerindo individualmente o melhor regime de tributação para cada farmacia sem jamais generalizar uma recomendação.</p>
           </div>
@@ -209,11 +209,11 @@ const specialtyPages = {
     heading: 'Sua farmácia paga o que realmente deveria pagar de impostos?',
     description: 'Analisamos a operação da sua farmácia para encontrar oportunidades legais de economia. Acompanhamos as mudanças na legislação e os impactos da reforma tributária no setor.',
     entries: [
-      ['Análise de regimes tributários', 'Estudamos a realidade da farmácia para avaliar a forma de tributação.'],
+      ['Análise de regimes tributários', 'Analisamos se o regime tributário adotado pela farmácia é o que melhor oferece economia tributária.'],
       ['Cenários e simulações', 'Comparamos alternativas de tributação com base na operação.'],
       ['Riscos tributários', 'Verificamos classificações fiscais e pontos que exigem atenção.'],
       ['Oportunidades legais', 'Avaliamos benefícios aplicáveis e pagamentos que merecem revisão.'],
-      ['Reforma tributária', 'Acompanhamos os efeitos das mudanças sobre a farmácia.'],
+      ['Reforma tributária', 'Acompanhamos os efeitos e as oportunidades da reforma tributária no varejo farmacêutico.'],
     ],
     icons: [Calculator, ChartNoAxesCombined, ShieldCheck, Target, FileText],
   },

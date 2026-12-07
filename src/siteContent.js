@@ -7,7 +7,7 @@ export const services = [
   ['Contabilidade estratégica', 'Transformamos informações contábeis em indicadores para acompanhar os resultados da sua farmácia.'],
   ['Gestão fiscal e tributária', 'Apuração de tributos, acompanhamento da legislação e identificação de oportunidades legais de economia.'],
   ['Departamento pessoal', 'Suporte nas rotinas trabalhistas e previdenciárias para uma gestão de pessoas mais segura.'],
-  ['Legalização empresarial', 'Acompanhamento na abertura, alteração, regularização e encerramento de empresas.'],
+  ['Legalização empresarial', 'Acompanhamento na abertura, alteração, regularização e encerramento de farmácias.'],
   ['Revisão e recuperação tributária', 'Identificação de possíveis pagamentos indevidos e avaliação das oportunidades legais de recuperação.'],
   ['Consultoria empresarial', 'Indicadores e estratégias para melhorar a gestão, a eficiência operacional e a lucratividade.'],
 ];
