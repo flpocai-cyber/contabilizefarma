@@ -122,7 +122,7 @@ function Home() {
 function OfficeVideo() {
   const dialog = useRef(null);
   const player = useRef(null);
-  const source = '/contabilize-institucional-reels-1.mp4';
+  const source = '/contabilize-institucional-novo.mp4';
 
   function openVideo() {
     if (dialog.current.open) return;
@@ -135,7 +135,7 @@ function OfficeVideo() {
     <div id="video-escritorio" className="office-video">
       <h2>Conheça a Contabilizefarma</h2>
       <button className="office-preview" type="button" aria-label="Reproduzir vídeo institucional em tela ampliada" aria-haspopup="dialog" onClick={openVideo}>
-        <img src="/contabilize-institucional-reels-1-poster.jpg" width="360" height="640" alt="" loading="lazy" />
+        <img src="/contabilize-institucional-novo-poster.jpg" width="540" height="960" alt="" loading="lazy" />
         <span className="office-play" aria-hidden="true"><Play size={26} fill="currentColor" /></span>
       </button>
       <dialog ref={dialog} className="office-video-dialog" aria-labelledby="office-dialog-title" onClose={() => player.current?.pause()}
