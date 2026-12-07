@@ -41,8 +41,8 @@ html { scroll-padding-top: calc(var(--header-height) + 1rem); }
 .site-button.secondary:hover { border-color: var(--gold); color: var(--gold); }
 .site-kicker { margin: 0 0 1rem; color: var(--gold); font-weight: 700; }
 .site-hero { position: relative; isolation: isolate; background: var(--navy); color: white; overflow: clip; }
-.hero-background { position: absolute; inset: var(--header-height) 0 0; z-index: -2; width: 100%; height: calc(100% - var(--header-height)); object-fit: contain; opacity: .85; pointer-events: none; }
-.site-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #001324e6, #001324b8 49%, #00132426 78%), linear-gradient(180deg, var(--navy), transparent 28%, transparent 78%, #001324b3); }
+.hero-background { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .36; filter: saturate(.55); pointer-events: none; }
+.site-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #001324b3, transparent 85%), linear-gradient(180deg, #001324cc, transparent 30%, transparent 72%, #001324b3); }
 .hero-content { position: relative; display: flex; align-items: center; padding-block: calc(var(--header-height) + clamp(2.6rem, 5vw, 5rem)) 4rem; min-height: clamp(37rem, 54vw, 46rem); }
 .hero-copy { position: relative; z-index: 2; width: 54%; max-width: 38rem; }
 .site-hero h1 { max-width: 26ch; font: 700 clamp(2rem, 3.15vw, 3.3rem)/1.1 Outfit, sans-serif; letter-spacing: -.03em; text-wrap: pretty; }
@@ -275,10 +275,7 @@ html:has(:is(.history-dialog, .office-video-dialog)[open]) { overflow: hidden; }
 }
 
 @media (max-width: 620px) {
-  .site-hero { padding-top: var(--header-height); }
-  .hero-background { position: static; display: block; height: auto; aspect-ratio: 16 / 9; }
-  .site-hero::after { display: none; }
-  .hero-content { padding-block: 1.5rem 2rem; min-height: auto; }
+  .hero-content { padding-block: calc(var(--header-height) + 2.5rem) 3rem; min-height: 34rem; }
   .hero-copy { width: 100%; }
   .site-hero h1 { font-size: clamp(1.5rem, 5.2vw, 2rem); line-height: 1.13; }
   .hero-promise { margin-block: .9rem; font-size: clamp(.8rem, 3.4vw, 1rem); line-height: 1.42; }
