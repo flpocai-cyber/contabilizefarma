@@ -75,8 +75,6 @@ html { scroll-padding-top: calc(var(--header-height) + 1rem); }
 .about-copy h1 strong { font-weight: inherit; color: #b67813; }
 .about-copy > p { font-size: clamp(1rem, 1.5vw, 1.15rem); }
 .about-copy > p + p { margin-top: 1.15rem; }
-.history-trigger { margin-top: 1.55rem; border-radius: 999px; padding-inline: 1.65rem; background: var(--ink); color: #fff; box-shadow: 0 .65rem 1.15rem #000b1425; }
-.history-trigger:hover { background: #001a33; }
 .office-video { width: min(100%, 24rem); justify-self: center; text-align: center; }
 .office-video h2, .contact-form h3 { font-size: 1.45rem; font-weight: 650; }
 .office-preview { position: relative; display: block; width: min(100%, 18rem); margin: .75rem auto 0; overflow: hidden; border-radius: .55rem; background: var(--ink); }

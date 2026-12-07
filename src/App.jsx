@@ -4,7 +4,6 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer
 import { Award, BookOpen, Calculator, ChartNoAxesCombined, Check, ChevronDown, ClipboardCheck, Cloud, Coins, FileText, Laptop, Megaphone, Menu, MessageCircle, Play, RefreshCw, Scale, ShieldCheck, Target, Trophy, Users, X } from 'lucide-react';
 import { AnimatedValue, BusinessMetrics, TaxRegimeChart } from './components/BusinessIndicators';
 import Footer from './components/Footer';
-import HistoryModal from './components/HistoryModal';
 import TestimonialsSection from './components/TestimonialsSection';
 import { normalizePath, updatePageHead } from './seo.js';
 import { consultingQuestions, differentiators, eContador, interests, knowledge, services, whatsapp } from './siteContent';
@@ -134,7 +133,7 @@ function OfficeVideo() {
 
   return (
     <div id="video-escritorio" className="office-video">
-      <h2>Conheça a Contabilize Farma</h2>
+      <h2>Conheça a Contabilizefarma</h2>
       <button className="office-preview" type="button" aria-label="Reproduzir vídeo institucional em tela ampliada" aria-haspopup="dialog" onClick={openVideo}>
         <img src="/contabilize-institucional-reels-1-poster.jpg" width="360" height="640" alt="" loading="lazy" />
         <span className="office-play" aria-hidden="true"><Play size={26} fill="currentColor" /></span>
@@ -143,10 +142,10 @@ function OfficeVideo() {
         onClick={(event) => { if (event.target === event.currentTarget) dialog.current.close(); }}>
         <div className="office-video-panel">
           <header>
-            <h2 id="office-dialog-title">Conheça a Contabilize Farma</h2>
+            <h2 id="office-dialog-title">Conheça a Contabilizefarma</h2>
             <button className="office-close" type="button" autoFocus aria-label="Fechar vídeo" onClick={() => dialog.current.close()}><X size={21} aria-hidden="true" /></button>
           </header>
-          <video ref={player} controls playsInline preload="none" src={source} aria-label="Vídeo institucional da Contabilize Farma" />
+          <video ref={player} controls playsInline preload="none" src={source} aria-label="Vídeo institucional da Contabilizefarma" />
         </div>
       </dialog>
     </div>
@@ -154,7 +153,6 @@ function OfficeVideo() {
 }
 
 function About() {
-  const [historyOpen, setHistoryOpen] = useState(false);
   const reduceMotion = useReducedMotion();
 
   return (
@@ -174,7 +172,6 @@ function About() {
             <p>Acreditamos que a contabilidade deve ir além do cumprimento das obrigações legais. Ela deve gerar conhecimento, identificar oportunidades, antecipar riscos e auxiliar nas decisões empresariais.</p>
             <p>Nossa especialização permite acompanhar de perto as constantes mudanças na legislação, desenvolver estratégias tributárias e oferecer soluções alinhadas à realidade de cada cliente.</p>
             <p>Administramos mais de R$ 275 milhões/ano em faturamento dos nossos clientes gerando uma economia tributária média de R$7 milhões/ano entre os regimes tributários, sugerindo individualmente o melhor regime de tributação para cada farmacia sem jamais generalizar uma recomendação.</p>
-            <button className="site-button history-trigger" type="button" aria-haspopup="dialog" onClick={() => setHistoryOpen(true)}>Conheça nossa história</button>
           </div>
         </div>
         <div className="about-media">
@@ -185,7 +182,6 @@ function About() {
           <OfficeVideo />
         </div>
       </div>
-      <HistoryModal isOpen={historyOpen} onClose={() => setHistoryOpen(false)} />
     </section>
   );
 }
