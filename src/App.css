@@ -191,7 +191,18 @@ article.feature-card .feature-icon { margin: 0 auto .75rem; }
 .chart-bar { background: #d8e0ec; height: .32rem; border-radius: .5rem; margin-top: .55rem; }
 .chart-bar span { display: block; height: 100%; border-radius: inherit; transform-origin: left; animation: bar-grow .45s ease-out both; }
 @keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.site-contact::before { inset: auto auto 0 0; width: min(62%, 56rem); background-image: linear-gradient(270deg, var(--paper), #f7f9fce0 18%, transparent 68%), linear-gradient(180deg, var(--paper), transparent 46%, transparent 76%, var(--paper)), var(--page-photo); }
+.site-contact::before { transform: scaleX(-1); }
+.contact-whatsapp { display: inline-flex; align-items: center; gap: .5rem; }
+.contact-whatsapp img { flex: none; }
+.contact-location { margin-top: 1.25rem; }
+.contact-location address { margin-bottom: .65rem; color: #354552; font-style: normal; }
+.contact-map { display: block; width: 100%; height: 15rem; border: 1px solid #dce3eb; border-radius: .55rem; }
+.contact-location .inline-link { margin-top: .55rem; font-size: .9rem; }
+
+@media (min-width: 621px) {
+  .site-contact::before { width: min(56%, 51rem); height: clamp(15rem, 24vw, 22rem); background-image: linear-gradient(270deg, var(--paper), #f7f9fcce 26%, #f7f9fc10 69%, transparent), linear-gradient(0deg, var(--paper), transparent 56%), var(--page-photo); }
+  .contact-grid .contact-form { margin-top: clamp(8rem, 11vw, 10rem); }
+}
 
 html:has(:is(.history-dialog, .office-video-dialog)[open]) { overflow: hidden; }
 .office-video-dialog { position: fixed; inset: 0; margin: auto; max-width: calc(100% - 1.5rem); max-height: calc(100dvh - 1.5rem); overflow: auto; border: 1px solid #ffffff24; border-radius: 1rem; color: white; background: var(--ink); box-shadow: 0 1.75rem 4rem #0008; }

@@ -6,7 +6,7 @@ import { AnimatedValue, BusinessMetrics, TaxRegimeChart } from './components/Bus
 import Footer from './components/Footer';
 import TestimonialsSection from './components/TestimonialsSection';
 import { normalizePath, updatePageHead } from './seo.js';
-import { consultingQuestions, differentiators, eContador, interests, knowledge, services, whatsapp } from './siteContent';
+import { consultingQuestions, differentiators, eContador, googleReviews, interests, knowledge, services, whatsapp } from './siteContent';
 import './App.css';
 
 const mainLinks = [
@@ -267,6 +267,8 @@ function SpecialtyPage({ specialty }) {
 }
 
 function Contact() {
+  const mapQuery = encodeURIComponent('ContabilizeFarma, Rua Maestro Vila Lobos, 428, Ribeirão Preto - SP');
+
   function openWhatsApp(event) {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
@@ -289,7 +291,15 @@ function Contact() {
           <p className="site-kicker">Contato</p>
           <h1 id="contact-title">Vamos conversar sobre o futuro da sua farmácia?</h1>
           <p>Conte com nossa equipe para abrir uma empresa, avaliar sua tributação ou melhorar os resultados da sua farmácia.</p>
-          <a className="inline-link" href="tel:+551634415949">(16) 3441-5949</a>
+          <a className="inline-link contact-whatsapp" href="https://wa.me/551634415949" target="_blank" rel="noreferrer" aria-label="Fale pelo WhatsApp no número (16) 3441-5949">
+            <img src="/whatsapp.svg" width="20" height="20" alt="" />
+            (16) 3441-5949
+          </a>
+          <div className="contact-location">
+            <address>Rua Maestro Vila Lobos, 428, Jardim São Luiz<br />Ribeirão Preto/SP</address>
+            <iframe className="contact-map" title="Localização da Contabilizefarma no Google Maps" src={`https://www.google.com/maps?q=${mapQuery}&z=16&output=embed`} loading="lazy" allowFullScreen />
+            <a className="inline-link" href={googleReviews} target="_blank" rel="noreferrer">Abrir no Google Maps</a>
+          </div>
         </div>
         <form className="contact-form" onSubmit={openWhatsApp}>
           <h3>Como podemos ajudar você?</h3>
