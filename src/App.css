@@ -41,7 +41,7 @@ html { scroll-padding-top: calc(var(--header-height) + 1rem); }
 .site-button.secondary:hover { border-color: var(--gold); color: var(--gold); }
 .site-kicker { margin: 0 0 1rem; color: var(--gold); font-weight: 700; }
 .site-hero { position: relative; isolation: isolate; background: var(--navy); color: white; overflow: clip; }
-.hero-background { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; opacity: .36; filter: saturate(.55); pointer-events: none; }
+.hero-background { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; opacity: .28; filter: saturate(.55); pointer-events: none; }
 .site-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #001324b3, transparent 85%), linear-gradient(180deg, #001324cc, transparent 30%, transparent 72%, #001324b3); }
 .hero-content { position: relative; display: flex; align-items: center; padding-block: calc(var(--header-height) + clamp(2.6rem, 5vw, 5rem)) 4rem; min-height: clamp(37rem, 54vw, 46rem); }
 .hero-copy { position: relative; z-index: 2; width: 54%; max-width: 38rem; }
