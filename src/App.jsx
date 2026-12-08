@@ -179,7 +179,10 @@ function About() {
             <BusinessMetrics />
             <TaxRegimeChart />
           </div>
-          <OfficeVideo />
+          <div className="about-video">
+            <img className="about-ize" src="/ize.png" width="1080" height="1920" alt="" loading="lazy" />
+            <OfficeVideo />
+          </div>
         </div>
       </div>
     </section>
