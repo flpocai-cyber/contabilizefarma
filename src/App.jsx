@@ -180,8 +180,8 @@ function About() {
             <TaxRegimeChart />
           </div>
           <div className="about-video">
-            <img className="about-ize" src="/ize.png" width="1080" height="1920" alt="" loading="lazy" />
             <OfficeVideo />
+            <img className="about-ize" src="/ize.png" width="1080" height="1920" alt="" loading="lazy" />
           </div>
         </div>
       </div>
