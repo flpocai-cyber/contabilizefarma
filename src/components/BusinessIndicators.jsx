@@ -3,8 +3,8 @@ import { animate, useInView, useReducedMotion } from 'framer-motion';
 import { ChartNoAxesCombined, Coins } from 'lucide-react';
 
 const metrics = [
-  { value: 275, label: 'Faturamento administrado', prefix: 'Mais de ', icon: Coins, detail: 'Faturamento anual das farmácias e drogarias atendidas pela Contabilize Farma.' },
-  { value: 7, label: 'Economia tributária média', prefix: '', icon: ChartNoAxesCombined, detail: 'Economia média anual em tributos entre os regimes tributários dos clientes atendidos.' },
+  { value: 500, label: 'Faturamento administrado', prefix: 'Mais de ', icon: Coins, detail: 'Faturamento anual das farmácias e drogarias atendidas pela Contabilize Farma.' },
+  { value: 15, label: 'Redução tributária', prefix: '', icon: ChartNoAxesCombined, detail: 'Redução anual em tributos das farmácias e drogarias atendidas pela Contabilize Farma.' },
 ];
 
 const regimes = [

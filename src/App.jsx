@@ -171,7 +171,7 @@ function About() {
             <p>A CONTABILIZEFARMA nasceu com o propósito de oferecer ao segmento farmacêutico uma contabilidade diferenciada, capaz de atuar nas particularidades que envolvem o setor e contribuir efetivamente para o sucesso do negócio.</p>
             <p>Paulo Rezende e Andreia Brugneroto sempre acreditaram que a contabilidade deve ir além do cumprimento das obrigações legais. A contabilidade deve gerar conhecimento, identificar oportunidades, antecipar riscos e auxiliar nas decisões empresariais.</p>
             <p>Nossa especialização permite acompanhar de perto as constantes mudanças na legislação, desenvolver estratégias tributárias e oferecer soluções alinhadas à realidade de cada cliente.</p>
-            <p>Administramos mais de R$ 275 milhões/ano em faturamento dos nossos clientes gerando uma economia tributária média de R$7 milhões/ano entre os regimes tributários, sugerindo individualmente o melhor regime de tributação para cada farmacia sem jamais generalizar uma recomendação.</p>
+            <p>Administramos mais de R$ 500 milhões por ano em faturamento dos nossos clientes e geramos R$ 15 milhões por ano em redução tributária. Recomendamos o regime tributário mais adequado para cada farmácia.</p>
           </div>
         </div>
         <div className="about-media">
